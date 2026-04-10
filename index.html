@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gears Vacaville | G6 Performance Training — Complete Performance Center</title>
+  <meta name="description" content="Gears Vacaville by G6 Performance — strength, speed, and skill training under one roof. Elite athletic development in Vacaville, CA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-card: #1a1a1a;
+      --bg-card-hover: #222222;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666666;
+      --accent: #e0e0e0;
+      --accent-hover: #ffffff;
+      --accent-glow: rgba(255, 255, 255, 0.06);
+      --border: #2a2a2a;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      transition: background 0.3s;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #000;
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-title span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #000 !important;
+      font-weight: 800 !important;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover) !important;
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(176, 176, 176, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(176, 176, 176, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(176, 176, 176, 0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(176, 176, 176, 0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: var(--bg-card);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-wrapper {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-wrapper .gear-icon {
+      font-size: 120px;
+      opacity: 0.1;
+    }
+
+    .hero-stat-float {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-stat-float.top-right {
+      top: 20px;
+      right: -20px;
+    }
+
+    .hero-stat-float.bottom-left {
+      bottom: 30px;
+      left: -20px;
+    }
+
+    .hero-stat-float .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .hero-stat-float .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item .stat-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+
+    .stat-item .stat-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 0; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-title .accent { color: var(--accent); }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT / PILLARS ── */
+    .about { background: var(--bg-primary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .pillar-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .about-text {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .about-highlight {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-top: 32px;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* ── TRAINING PROGRAMS ── */
+    .programs { background: var(--bg-secondary); }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .program-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .program-card:hover {
+      border-color: rgba(176, 176, 176, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .program-card:hover::before { opacity: 1; }
+
+    .program-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .program-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .program-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .program-features {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .program-features li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .program-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── WHO WE TRAIN ── */
+    .who-we-train { background: var(--bg-primary); }
+
+    .athletes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .athlete-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .athlete-card:hover {
+      border-color: rgba(176, 176, 176, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .athlete-card .athlete-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .athlete-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .athlete-card .leagues {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .athlete-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--bg-secondary); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      transition: all 0.3s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(176, 176, 176, 0.2);
+    }
+
+    .testimonial-quote {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-glow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .testimonial-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── LOCATION ── */
+    .location { background: var(--bg-primary); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 48px;
+    }
+
+    .location-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+    }
+
+    .location-info-card h3 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .location-type {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .location-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .location-detail:last-child { border-bottom: none; }
+
+    .location-detail .detail-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .location-detail .detail-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .location-detail .detail-value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .location-map {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1) invert(1) contrast(0.9) brightness(0.7);
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--bg-secondary); }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: left;
+      padding: 24px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover { color: var(--accent); }
+
+    .faq-question .faq-toggle {
+      font-size: 22px;
+      color: var(--accent);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+    }
+
+    .faq-answer p {
+      padding-bottom: 24px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ── CONTACT / CTA ── */
+    .contact {
+      background: var(--bg-primary);
+      position: relative;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(176, 176, 176, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+    }
+
+    .contact-form h3 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .contact-form .form-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #000;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .form-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(176, 176, 176, 0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand h3 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand h3 span { color: var(--accent); }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .footer-socials a:hover {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .location-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-visual { order: -1; }
+
+      .programs-grid,
+      .athletes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .programs-grid,
+      .athletes-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-stat-float { display: none; }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">G6</div>
+        <div class="nav-title">Gears <span>Vacaville</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Training</a></li>
+        <li><a href="#who-we-train">Athletes</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">Free Evaluation</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">G6 Performance — Vacaville</div>
+          <h1>Train at <span class="accent">Gears</span> Vacaville</h1>
+          <p class="hero-sub">Complete performance center — strength, speed, and skill training under one roof. Powered by the same system that develops pro athletes across Northern California.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Claim Free Evaluation &rarr;</a>
+            <a href="#programs" class="btn-secondary">View Programs</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <div class="gear-icon">&#9881;</div>
+          </div>
+          <div class="hero-stat-float top-right">
+            <div class="stat-num">6K+</div>
+            <div class="stat-label">Athletes Tested</div>
+          </div>
+          <div class="hero-stat-float bottom-left">
+            <div class="stat-num">4</div>
+            <div class="stat-label">NorCal Locations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">6K+</div>
+          <div class="stat-desc">Athletes Tested</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100+</div>
+          <div class="stat-desc">Partner Organizations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4</div>
+          <div class="stat-desc">NorCal Locations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-desc">Core Disciplines</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div style="max-width: 800px;">
+        <div class="section-label">About Gears</div>
+        <h2 class="section-title">Complete Performance <span class="accent">Center</span></h2>
+        <p class="about-text">Gears Vacaville brings the full G6 Performance system to Solano County. Strength, speed, and skill training under one roof — powered by the same data-driven methodology that develops pro athletes across Northern California.</p>
+        <p class="about-text">Our mission: empower athletes to reach their full potential through holistic, evidence-based development. Every program is built on performance data from 6,000+ athletes.</p>
+        <div class="about-highlight">We don't just build better athletes. We develop better people.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="section-label">Training Programs</div>
+      <h2 class="section-title">Built to Remove <span class="accent">Limitations</span></h2>
+      <p class="section-sub">Data from 6,000+ athletes drives programs that build speed, strength, and durability. Every session is designed to push you past your ceiling.</p>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-icon">&#128170;</div>
+          <h3>Strength Training</h3>
+          <p>Build the foundation that every sport demands. Our strength programs are periodized and sport-specific.</p>
+          <ul class="program-features">
+            <li>Olympic lifting progressions</li>
+            <li>Sport-specific power development</li>
+            <li>Injury prevention protocols</li>
+            <li>Data-tracked progress</li>
+          </ul>
+        </div>
+        <div class="program-card">
+          <div class="program-icon">&#9889;</div>
+          <h3>Speed Development</h3>
+          <p>Unlock explosive acceleration and top-end speed through biomechanics-driven sprint training.</p>
+          <ul class="program-features">
+            <li>Sprint mechanics analysis</li>
+            <li>Acceleration drills</li>
+            <li>Agility and COD training</li>
+            <li>Timed performance testing</li>
+          </ul>
+        </div>
+        <div class="program-card">
+          <div class="program-icon">&#127942;</div>
+          <h3>Skill Training</h3>
+          <p>Sport-specific skill sessions to sharpen your competitive edge and translate gym gains to game day.</p>
+          <ul class="program-features">
+            <li>Football, basketball, baseball</li>
+            <li>Soccer and lacrosse</li>
+            <li>Position-specific coaching</li>
+            <li>Film and technique review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE TRAIN -->
+  <section class="who-we-train" id="who-we-train">
+    <div class="container">
+      <div class="section-label">Who We Train</div>
+      <h2 class="section-title">The <span class="accent">Best Athletes</span> in NorCal</h2>
+      <p class="section-sub">From high school standouts to college recruits and pro-level talent, Gears is the training ground for serious athletes.</p>
+      <div class="athletes-grid">
+        <div class="athlete-card">
+          <div class="athlete-icon">&#127944;</div>
+          <h3>Professional Athletes</h3>
+          <div class="leagues">NFL &bull; NBA &bull; MLB &bull; WPSL &bull; PLL</div>
+          <p>Elite professionals who dominate at the highest level of competition.</p>
+        </div>
+        <div class="athlete-card">
+          <div class="athlete-icon">&#127891;</div>
+          <h3>NCAA Programs</h3>
+          <div class="leagues">Division I &bull; Power 5 Conferences</div>
+          <p>College athletes competing for championships and pro opportunities.</p>
+        </div>
+        <div class="athlete-card">
+          <div class="athlete-icon">&#11088;</div>
+          <h3>Elite High School</h3>
+          <div class="leagues">Top California Programs</div>
+          <p>Future stars preparing for the next level in football, basketball, baseball, soccer, and lacrosse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What Our <span class="accent">Athletes Say</span></h2>
+      <p class="section-sub">Real results from real athletes who trained at G6.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Before G6, I was just another undersized linebacker hoping for a shot. The coaches here transformed my game and my mindset. I earned a full D1 scholarship."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">M</div>
+            <div>
+              <div class="testimonial-name">Marcus T.</div>
+              <div class="testimonial-role">High School Football — D1 Scholarship Recipient</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The data-driven approach at G6 is next level. They identified weaknesses in my lateral quickness and built a program that took my game to new heights."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">J</div>
+            <div>
+              <div class="testimonial-name">Jaylen R.</div>
+              <div class="testimonial-role">NCAA Division I Basketball Player</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"My son has been training at G6 for over a year, and the growth goes way beyond athletics. He's more confident, more disciplined, and more driven."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">D</div>
+            <div>
+              <div class="testimonial-name">David M.</div>
+              <div class="testimonial-role">Parent of a Youth Athlete</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Training at G6 gave me an edge that none of my teammates had. The speed work and agility drills translated directly to my performance on the field."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Aiden P.</div>
+              <div class="testimonial-role">High School Soccer — All-League Selection</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="container">
+      <div class="section-label">Our Location</div>
+      <h2 class="section-title">Gears <span class="accent">Vacaville</span></h2>
+      <p class="section-sub">Complete Performance Center — strength, speed, and skill under one roof.</p>
+      <div class="location-grid">
+        <div class="location-info-card">
+          <h3>Gears Vacaville</h3>
+          <div class="location-type">Complete Performance Center &bull; G6 Performance</div>
+          <div class="location-detail">
+            <div class="detail-icon">&#128205;</div>
+            <div>
+              <div class="detail-label">Address</div>
+              <div class="detail-value">1276 Callen St, Vacaville, CA 95688</div>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="detail-icon">&#128337;</div>
+            <div>
+              <div class="detail-label">Hours</div>
+              <div class="detail-value">Mon–Fri: 5am – 9pm</div>
+              <div class="detail-value">Sat–Sun: 7am – 5pm</div>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="detail-icon">&#127939;</div>
+            <div>
+              <div class="detail-label">Specialties</div>
+              <div class="detail-value">Strength &bull; Speed &bull; Skill</div>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir//1276+Callen+St,+Vacaville,+CA+95688" target="_blank" class="btn-primary" style="margin-top: 28px; width: 100%; justify-content: center; text-decoration: none;">Get Directions &rarr;</a>
+        </div>
+        <div class="location-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3115.0!2d-121.97!3d38.36!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDIxJzM2LjAiTiAxMjHCsDU4JzEyLjAiVw!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-label" style="text-align: center; display: flex; justify-content: center;">Frequently Asked Questions</div>
+      <h2 class="section-title" style="text-align: center;">Everything You Need to <span class="accent">Know</span></h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What happens during a free evaluation?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Your free evaluation includes a full athletic assessment, movement screening, and a sit-down with one of our coaches to discuss your goals. We'll map out a custom training plan tailored to your sport and development stage — no commitment required.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do I need to be an athlete to train at Gears?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Not at all. While we train elite athletes across multiple sports, we also work with adults looking to improve their fitness, health, and performance. Our programs are scalable and personalized to your level.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What makes Gears different from other gyms?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Gears Vacaville is backed by G6 Performance's data from 6,000+ athletes. Our programs are evidence-based, our coaches are full-time professionals, and our facility is built specifically for performance training — not a commercial gym with a turf area.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How much does training cost?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer one-on-one and group training options at various price points. The best way to get pricing is to come in for your free evaluation — we'll recommend the program that fits your goals and budget.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What sports do your coaches specialize in?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our coaching staff covers football, basketball, baseball, soccer, lacrosse, and general athletics. Many of our coaches have professional or collegiate playing experience and hold advanced certifications in strength and conditioning.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you offer group training?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! We offer small group sessions, team training, and large group programs. Group training is a great way to train at a high level while keeping costs manageable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label">Get Started</div>
+          <h2 class="section-title">Claim Your Free <span class="accent">Evaluation</span></h2>
+          <p class="section-sub" style="margin-bottom: 32px;">Take the first step toward reaching your full athletic potential. Fill out the form and we'll text you within minutes to set up your session.</p>
+          <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; margin-top: 24px;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">What's Included:</h4>
+            <ul style="list-style: none;">
+              <li style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; color: var(--text-secondary);"><span style="color: var(--accent);">&#10003;</span> Full athletic assessment</li>
+              <li style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; color: var(--text-secondary);"><span style="color: var(--accent);">&#10003;</span> Movement screening</li>
+              <li style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; color: var(--text-secondary);"><span style="color: var(--accent);">&#10003;</span> Custom training plan overview</li>
+              <li style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; color: var(--text-secondary);"><span style="color: var(--accent);">&#10003;</span> 1-on-1 coach consultation</li>
+              <li style="display: flex; gap: 10px; padding: 8px 0; font-size: 15px; color: var(--text-secondary);"><span style="color: var(--accent);">&#10003;</span> No commitment required</li>
+            </ul>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Get Your Free Session</h3>
+          <p class="form-sub">We'll reach out within minutes.</p>
+          <form onsubmit="event.preventDefault(); alert('Thank you! We will text you within minutes to get your free session set up.');">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="Your phone number" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Your email" required>
+            </div>
+            <div class="form-group">
+              <label>Sport / Goals</label>
+              <input type="text" placeholder="e.g. Football — speed training">
+            </div>
+            <div class="form-group">
+              <label>Training Interest</label>
+              <select>
+                <option value="">Select an option</option>
+                <option>1-on-1 Training</option>
+                <option>Small Group Training</option>
+                <option>Team Training</option>
+                <option>Adult Fitness</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <button type="submit" class="form-submit">Claim Free Evaluation &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Gears <span>Vacaville</span></h3>
+          <p>A G6 Performance Training facility. Building complete athletes — physically, mentally, and professionally — from Vacaville to the pros.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Training</h4>
+          <a href="#programs">Strength</a>
+          <a href="#programs">Speed</a>
+          <a href="#programs">Skill</a>
+          <a href="#contact">Free Evaluation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">About G6</a>
+          <a href="#who-we-train">Athletes</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Location</h4>
+          <a href="#location">1276 Callen St</a>
+          <a href="#location">Vacaville, CA 95688</a>
+          <a href="#location">Mon–Fri: 5am–9pm</a>
+          <a href="#location">Sat–Sun: 7am–5pm</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gears Vacaville — A G6 Performance Training Facility. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/g6performancetraining/" target="_blank" aria-label="Instagram">IG</a>
+          <a href="https://twitter.com/g6performance" target="_blank" aria-label="Twitter">X</a>
+          <a href="https://www.facebook.com/g6athletes/" target="_blank" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const toggle = btn.querySelector('.faq-toggle');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        toggle.textContent = '−';
+      }
+    }
+
+    // Smooth scroll nav highlighting
+    const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      document.querySelectorAll('section[id]').forEach(section => {
+        const top = section.offsetTop - 120;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollY >= top && scrollY < top + height) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === '#' + id ? '#e0e0e0' : '';
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
