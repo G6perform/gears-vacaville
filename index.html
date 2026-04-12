@@ -126,23 +126,18 @@
       gap: 12px;
     }
 
-    .nav-logo {
-      width: 40px;
-      height: 40px;
-      background: #ffffff;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #000;
+    .nav-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
     }
 
     .nav-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
     }
 
     .nav-title span { color: var(--accent); }
@@ -1062,9 +1057,9 @@
   <!-- NAV -->
   <nav>
     <div class="container">
-      <a href="#" class="nav-brand">
-        <div class="nav-logo">G6</div>
-        <div class="nav-title">Gears <span>Vacaville</span></div>
+      <a href="#" class="nav-brand" aria-label="Gears Vacaville home">
+        <img class="nav-logo-img" src="images/gears-logo.png" alt="Gears G-Six logo">
+        <div class="nav-title"><span>Vacaville</span></div>
       </a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -1426,6 +1421,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
+          <img src="images/gears-logo.png" alt="Gears G-Six logo" style="height: 64px; width: auto; display: block; margin-bottom: 16px;">
           <h3>Gears <span>Vacaville</span></h3>
           <p>A G6 Performance Training facility in Vacaville, CA. Serving athletes across Solano County — Vacaville, Fairfield, Dixon, Davis, Winters, and Suisun City — from youth to the pros.</p>
         </div>
