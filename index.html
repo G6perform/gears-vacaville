@@ -1377,33 +1377,35 @@
         <div class="contact-form">
           <h3>Get Your Free Session</h3>
           <p class="form-sub">We'll reach out within minutes.</p>
-          <form onsubmit="event.preventDefault(); alert('Thank you! We will text you within minutes to get your free session set up.');">
+          <form id="lead-form" action="https://formspree.io/f/xpqkazdl" method="POST">
             <div class="form-group">
               <label>Full Name</label>
-              <input type="text" placeholder="Your name" required>
+              <input type="text" name="name" placeholder="Your name" required>
             </div>
             <div class="form-group">
               <label>Phone</label>
-              <input type="tel" placeholder="Your phone number" required>
+              <input type="tel" name="phone" placeholder="Your phone number" required>
             </div>
             <div class="form-group">
               <label>Email</label>
-              <input type="email" placeholder="Your email" required>
+              <input type="email" name="email" placeholder="Your email" required>
             </div>
             <div class="form-group">
               <label>Sport / Goals</label>
-              <input type="text" placeholder="e.g. Football — speed training">
+              <input type="text" name="sport_goals" placeholder="e.g. Football — speed training">
             </div>
             <div class="form-group">
               <label>Training Interest</label>
-              <select>
+              <select name="training_interest">
                 <option value="">Select an option</option>
                 <option>High School Athlete Group Training</option>
                 <option>Speed Training</option>
                 <option>Youth Athlete Training</option>
               </select>
             </div>
+            <input type="hidden" name="_subject" value="New Gears Vacaville lead">
             <button type="submit" class="form-submit">Claim Free Session &rarr;</button>
+            <p id="form-status" style="margin-top: 16px; font-size: 14px; display: none;"></p>
           </form>
         </div>
       </div>
@@ -1451,6 +1453,35 @@
   </footer>
 
   <script>
+    const leadForm = document.getElementById('lead-form');
+    const formStatus = document.getElementById('form-status');
+    leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(leadForm);
+      formStatus.style.display = 'block';
+      formStatus.style.color = 'var(--text-secondary)';
+      formStatus.textContent = 'Sending…';
+      try {
+        const res = await fetch(leadForm.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          leadForm.reset();
+          formStatus.style.color = 'var(--accent)';
+          formStatus.textContent = 'Thanks! We’ll text you within minutes to set up your free session.';
+        } else {
+          const body = await res.json().catch(() => ({}));
+          formStatus.style.color = '#ff6b6b';
+          formStatus.textContent = (body.errors && body.errors.map(e => e.message).join(', ')) || 'Something went wrong. Please try again.';
+        }
+      } catch {
+        formStatus.style.color = '#ff6b6b';
+        formStatus.textContent = 'Network error. Please try again.';
+      }
+    });
+
     function toggleFaq(btn) {
       const answer = btn.nextElementSibling;
       const toggle = btn.querySelector('.faq-toggle');
